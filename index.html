@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17231f" />
+    <meta
+      name="description"
+      content="Astro Veda — jyotish aur vaidik gyaan ka digital anubhav."
+    />
+    <title>Astro Veda</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f4ead4;
+        --muted: #c6bda8;
+        --night: #17231f;
+        --deep: #0e1714;
+        --saffron: #d99b50;
+        --line: rgba(244, 234, 212, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 73% 22%, rgba(217, 155, 80, 0.16), transparent 28rem),
+          linear-gradient(145deg, var(--deep), var(--night));
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      body::before {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        content: "";
+        opacity: 0.22;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+      }
+
+      .shell {
+        position: relative;
+        display: grid;
+        min-height: 100vh;
+        grid-template-rows: auto 1fr auto;
+        padding: clamp(1.25rem, 3vw, 2.5rem);
+      }
+
+      header,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      header {
+        font-size: 0.72rem;
+      }
+
+      .mark {
+        display: flex;
+        gap: 0.7rem;
+        align-items: center;
+      }
+
+      .sun {
+        width: 1.5rem;
+        aspect-ratio: 1;
+        border: 1px solid var(--saffron);
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 0.3rem var(--night), inset 0 0 0 0.45rem var(--saffron);
+      }
+
+      .status {
+        color: var(--muted);
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(17rem, 0.9fr);
+        gap: clamp(2rem, 8vw, 8rem);
+        align-items: center;
+        width: min(78rem, 100%);
+        margin: auto;
+        padding: 4rem 0;
+      }
+
+      .eyebrow {
+        margin: 0 0 1.2rem;
+        color: var(--saffron);
+        font-size: 0.72rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 8ch;
+        margin: 0;
+        font-size: clamp(4.8rem, 12vw, 10rem);
+        font-weight: 400;
+        line-height: 0.78;
+        letter-spacing: -0.07em;
+      }
+
+      h1 span {
+        display: block;
+        margin-left: 0.48em;
+        color: transparent;
+        -webkit-text-stroke: 1px var(--saffron);
+      }
+
+      .orbit {
+        position: relative;
+        display: grid;
+        width: min(25rem, 78vw);
+        aspect-ratio: 1;
+        place-items: center;
+        justify-self: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        animation: enter 1.1s ease-out both;
+      }
+
+      .orbit::before,
+      .orbit::after {
+        position: absolute;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .orbit::before {
+        inset: 12%;
+      }
+
+      .orbit::after {
+        inset: 27%;
+        background: rgba(217, 155, 80, 0.08);
+      }
+
+      .star {
+        position: relative;
+        z-index: 1;
+        width: 42%;
+        color: var(--saffron);
+        filter: drop-shadow(0 1.5rem 3rem rgba(0, 0, 0, 0.3));
+      }
+
+      .note {
+        position: absolute;
+        right: -1rem;
+        bottom: 4%;
+        z-index: 2;
+        width: min(15rem, 58vw);
+        padding: 1.2rem;
+        color: var(--night);
+        background: var(--ink);
+        box-shadow: 1rem 1rem 0 rgba(217, 155, 80, 0.2);
+        transform: rotate(-3deg);
+      }
+
+      .note strong {
+        display: block;
+        margin-bottom: 0.4rem;
+        font-size: 1.05rem;
+      }
+
+      .note p {
+        margin: 0;
+        font-family: "Trebuchet MS", sans-serif;
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+
+      footer {
+        gap: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.62rem;
+      }
+
+      @keyframes enter {
+        from {
+          opacity: 0;
+          transform: scale(0.86) rotate(-8deg);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) rotate(0);
+        }
+      }
+
+      @media (max-width: 760px) {
+        main {
+          grid-template-columns: 1fr;
+          padding-top: 5rem;
+        }
+
+        h1 {
+          font-size: clamp(4.5rem, 23vw, 7rem);
+        }
+
+        .orbit {
+          margin-top: 2rem;
+        }
+
+        footer {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .orbit {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="mark"><span class="sun" aria-hidden="true"></span> Astro Veda</div>
+        <div class="status">Site live</div>
+      </header>
+
+      <main>
+        <section>
+          <p class="eyebrow">Vaidik gyaan · Aadhunik anubhav</p>
+          <h1>Astro <span>Veda</span></h1>
+        </section>
+
+        <div class="orbit" aria-hidden="true">
+          <svg class="star" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 4L59 41L96 50L59 59L50 96L41 59L4 50L41 41L50 4Z" fill="currentColor" />
+            <circle cx="50" cy="50" r="13" fill="#17231f" stroke="currentColor" />
+          </svg>
+          <aside class="note">
+            <strong>Website ab live hai.</strong>
+            <p>404 hata diya gaya hai. Google AI Studio ka original app code GitHub par upload hone ke baad yahan replace kiya ja sakta hai.</p>
+          </aside>
+        </div>
+      </main>
+
+      <footer>
+        <span>Jyotish · Panchang · Vaidik parampara</span>
+        <span>Connected with Netlify</span>
+      </footer>
+    </div>
+  </body>
+</html>
